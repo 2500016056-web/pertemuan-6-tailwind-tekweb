@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>M. Rafli Mukhsin | Portofolio</title>
+  <meta name="description" content="Portofolio pribadi M. Rafli Mukhsin, mahasiswa Sistem Informasi dan front-end developer.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- 1. Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 4. Warna kustom (primary, accent, ink) -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: { DEFAULT: '#0d9488', dark: '#0f766e', light: '#5eead4' },
+            accent: { DEFAULT: '#f59e0b', dark: '#b45309' },
+            ink: '#0a1a24'
+          },
+          fontFamily: { sans: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <style type="text/tailwindcss">
+    @layer components {
+      /* 3. State variants: hover, focus, active */
+      .nav-link { @apply rounded-lg px-3 py-2 text-sm font-semibold text-slate-600 transition duration-300 ease-in-out hover:bg-primary/10 hover:text-primary-dark focus:outline-none focus:ring-2 focus:ring-primary active:scale-95; }
+      .btn { @apply inline-flex items-center justify-center rounded-full px-7 py-3 font-semibold transition duration-300 ease-in-out focus:outline-none focus:ring-4 active:scale-95; }
+      .badge { @apply cursor-default rounded-full bg-white px-4 py-2 text-sm font-semibold text-primary-dark shadow-sm ring-1 ring-primary/30 transition duration-300 ease-in-out hover:-translate-y-1 hover:bg-primary-dark hover:text-white hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-primary active:scale-95; }
+      .social { @apply inline-block text-slate-300 transition duration-300 ease-in-out hover:translate-x-1 hover:text-accent focus:outline-none focus:text-accent active:text-white; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+  </style>
+</head>
+
+<body class="bg-white font-sans text-slate-700 antialiased">
+
+  <!-- ========== NAVBAR ========== -->
+  <header class="sticky top-0 z-50 bg-white/85 shadow-sm backdrop-blur-md">
+    <nav class="mx-auto flex max-w-6xl items-center justify-between px-5 py-3">
+      <a href="#home" class="text-lg font-extrabold text-ink transition duration-300 hover:text-primary-dark focus:outline-none focus:ring-2 focus:ring-primary rounded">M. Rafli<span class="text-accent">.</span></a>
+
+      <!-- Menu desktop -->
+      <ul class="hidden items-center gap-1 md:flex">
+        <li><a class="nav-link" href="#home">Home</a></li>
+        <li><a class="nav-link" href="#tentang">About</a></li>
+        <li><a class="nav-link" href="#proyek">Projects</a></li>
+        <li><a class="nav-link" href="#kontak">Contact</a></li>
+      </ul>
+
+      <!-- Tombol hamburger (mobile) -->
+      <button id="menu-btn" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="mobile-menu"
+        class="rounded-lg p-2 text-ink transition duration-300 hover:bg-primary/10 focus:outline-none focus:ring-2 focus:ring-primary active:scale-90 md:hidden">
+        <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24">
+          <path id="icon-open" d="M4 6h16M4 12h16M4 18h16"/>
+          <path id="icon-close" class="hidden" d="M6 6l12 12M18 6L6 18"/>
+        </svg>
+      </button>
+    </nav>
+
+    <!-- Menu mobile -->
+    <ul id="mobile-menu" class="hidden border-t border-slate-100 px-5 pb-4 pt-2 md:hidden">
+        <li><a class="nav-link block" href="#home">Home</a></li>
+        <li><a class="nav-link block" href="#tentang">About</a></li>
+        <li><a class="nav-link block" href="#proyek">Projects</a></li>
+        <li><a class="nav-link block" href="#kontak">Contact</a></li>
+    </ul>
+  </header>
+
+  <main>
+    <!-- ========== HERO ========== -->
+    <section id="home" class="relative overflow-hidden bg-ink text-white">
+      <!-- 1. Gambar Latar Belakang -->
+      <img src="bg3.jpg" alt="" aria-hidden="true" onerror="this.remove()"
+        class="pointer-events-none absolute inset-0 h-full w-full object-cover object-center">
+
+      <!-- 2. Overlay & Inner Shadow Gelap agar gambar menyatu dan teks tetap jelas -->
+      <div class="pointer-events-none absolute inset-0 bg-gradient-to-br from-ink/90 via-ink/75 to-black/85 shadow-[inset_0_0_120px_rgba(0,0,0,0.9)]"></div>
+
+      <!-- Efek cahaya dekoratif -->
+      <div class="pointer-events-none absolute -left-24 -top-24 h-96 w-96 rounded-full bg-primary/20 blur-3xl"></div>
+      <div class="pointer-events-none absolute -bottom-32 right-0 h-96 w-96 rounded-full bg-accent/15 blur-3xl"></div>
+
+      <div class="relative z-10 mx-auto flex max-w-6xl flex-col-reverse items-center gap-12 px-5 py-20 text-center md:flex-row md:py-28 md:text-left">
+        <div class="flex-1">
+          <p class="mx-auto inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-sm font-medium ring-1 ring-white/20 md:mx-0">
+            <span class="h-2 w-2 animate-pulse rounded-full bg-accent"></span> Available for freelance projects & internships
+          </p>
+          <h1 class="mt-6 text-4xl font-bold leading-tight md:text-6xl">M. Rafli Mukhsin</h1>
+          <p class="mt-4 text-lg text-slate-200 md:text-xl">Information Systems Student | Front-End Developer & UI Enthusiast</p>
+          <p class="mx-auto mt-3 max-w-md text-slate-300 md:mx-0">Crafting clean, responsive, and user-centric web interfaces built for modern digital experiences.</p>
+
+          <div class="mt-9 flex flex-col justify-center gap-4 sm:flex-row md:justify-start">
+            <a href="#proyek" class="btn bg-accent text-ink shadow-lg shadow-accent/30 hover:bg-white hover:shadow-xl focus:ring-accent/40">View Projects</a>
+            <a href="#kontak" class="btn border border-white/40 text-white hover:bg-white hover:text-ink focus:ring-white/40">Contact Me</a>
+          </div>
+        </div>
+
+        <!-- Foto profil -->
+        <div class="relative h-52 w-52 shrink-0 md:h-72 md:w-72">
+          <div class="absolute -inset-4 rounded-full bg-gradient-to-tr from-primary to-accent opacity-50 blur-2xl"></div>
+          <div class="absolute inset-0 flex items-center justify-center rounded-full bg-gradient-to-br from-primary to-primary-dark text-6xl font-extrabold text-white ring-4 ring-white/30 md:text-7xl">MR</div>
+          <img src="rafliii.jpeg" alt="Foto Profil M. Rafli Mukhsin" onerror="this.remove()"
+            class="absolute inset-0 h-full w-full rounded-full object-cover ring-4 ring-white/30">
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== TENTANG ========== -->
+    <section id="tentang" class="scroll-mt-16 bg-slate-50 py-20">
+      <div class="mx-auto max-w-6xl px-5">
+        <h2 class="text-3xl font-bold text-ink md:text-4xl">About Me</h2>
+        <div class="mt-3 h-1 w-16 rounded-full bg-accent"></div>
+
+        <div class="mt-12 grid grid-cols-1 gap-10 md:grid-cols-2">
+          <!-- Kolom kiri: bio -->
+          <div class="space-y-4 leading-relaxed">
+            <p>I am an Information Systems undergraduate with a strong focus on front-end development and user interface design. I enjoy bridging the gap between clean visual aesthetics and structured, maintainable code.</p>
+            <p>My core workflow revolves around modern web technologies—including semantic HTML, Tailwind CSS, and JavaScript—paired with Laravel on the back end to deliver complete, end-to-end web solutions.</p>
+            <p>Driven by curiosity and attention to detail, I continuously refine my craft to build fast, accessible, and intuitive digital experiences.</p>
+          </div>
+
+          <!-- Kolom kanan: skills -->
+          <div>
+            <h3 class="mb-5 text-xl font-bold text-ink">Skills</h3>
+            <div class="flex flex-wrap gap-3">
+              <span tabindex="0" class="badge">HTML5</span>
+              <span tabindex="0" class="badge">CSS3</span>
+              <span tabindex="0" class="badge">JavaScript</span>
+              <span tabindex="0" class="badge">Tailwind CSS</span>
+              <span tabindex="0" class="badge">Python</span>
+              <span tabindex="0" class="badge">Laravel</span>
+              <span tabindex="0" class="badge">Git &amp; GitHub</span>
+              <span tabindex="0" class="badge">MySQL</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PROYEK ========== -->
+    <section id="proyek" class="scroll-mt-16 py-20">
+      <div class="mx-auto max-w-6xl px-5">
+        <h2 class="text-3xl font-bold text-ink md:text-4xl">Projects</h2>
+        <div class="mt-3 h-1 w-16 rounded-full bg-accent"></div>
+
+        <div class="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+
+          <!-- Kartu 1 -->
+          <article class="group flex flex-col overflow-hidden rounded-xl bg-white shadow-md ring-1 ring-slate-100 transition duration-300 ease-in-out hover:-translate-y-2 hover:shadow-xl">
+            <div class="relative aspect-video overflow-hidden">
+              <div class="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-primary to-ink text-lg font-bold text-white/90">Proyek 1</div>
+              <img src="task.png" alt="Task Tracker Laravel" onerror="this.remove()"
+                class="relative h-full w-full object-cover transition duration-500 group-hover:scale-110">
+            </div>
+            <div class="flex flex-1 flex-col p-6">
+              <h3 class="text-xl font-bold text-ink transition duration-300 group-hover:text-primary-dark">Task Tracker Laravel</h3>
+              <p class="mt-2 flex-1 text-slate-600">Aplikasi pencatat tugas dengan CRUD lengkap: tambah, ubah, hapus, dan tandai selesai. Dibangun dengan Laravel dan Blade.</p>
+              <button type="button" data-project="proyek1"
+                class="detail-btn btn mt-5 self-start bg-primary-dark px-5 py-2.5 text-sm text-white hover:bg-ink focus:ring-primary/40">
+                Lihat Detail
+              </button>
+            </div>
+          </article>
+
+          <!-- Kartu 2 -->
+          <article class="group flex flex-col overflow-hidden rounded-xl bg-white shadow-md ring-1 ring-slate-100 transition duration-300 ease-in-out hover:-translate-y-2 hover:shadow-xl">
+            <div class="relative aspect-video overflow-hidden">
+              <div class="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-accent-dark to-primary-dark text-lg font-bold text-white/90">Proyek 2</div>
+              <img src="tailwind.png" alt="Tailwind Utility Showcase" onerror="this.remove()"
+                class="relative h-full w-full object-cover transition duration-500 group-hover:scale-110">
+            </div>
+            <div class="flex flex-1 flex-col p-6">
+              <h3 class="text-xl font-bold text-ink transition duration-300 group-hover:text-primary-dark">Tailwind Utility Showcase</h3>
+              <p class="mt-2 flex-1 text-slate-600">Halaman galeri utility class Tailwind CSS: layout, tipografi, warna, efek, dan state variant dalam satu tampilan.</p>
+              <button type="button" data-project="proyek2"
+                class="detail-btn btn mt-5 self-start bg-primary-dark px-5 py-2.5 text-sm text-white hover:bg-ink focus:ring-primary/40">
+                Lihat Detail
+              </button>
+            </div>
+          </article>
+
+        <!-- Kartu 3 -->
+          <article class="group flex flex-col overflow-hidden rounded-xl bg-white shadow-md ring-1 ring-slate-100 transition duration-300 ease-in-out hover:-translate-y-2 hover:shadow-xl md:col-span-2 lg:col-span-1">
+            <div class="relative aspect-video overflow-hidden">
+              <div class="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-ink to-primary text-lg font-bold text-white/90">Proyek 3</div>
+              <img src="hris.png" alt="HRIS Recruitment & Concurrency Control" onerror="this.remove()"
+                class="relative h-full w-full object-cover object-top transition duration-500 group-hover:scale-110">
+            </div>
+            <div class="flex flex-1 flex-col p-6">
+              <h3 class="text-xl font-bold text-ink transition duration-300 group-hover:text-primary-dark">HRIS Recruitment &amp; Concurrency</h3>
+              <p class="mt-2 flex-1 text-slate-600">Sistem rekrutmen HRIS berbasis Laravel &amp; MySQL dengan simulasi pengujian concurrency control dan database locking pada perebutan kuota lowongan.</p>
+              <button type="button" data-project="proyek3"
+                class="detail-btn btn mt-5 self-start bg-primary-dark px-5 py-2.5 text-sm text-white hover:bg-ink focus:ring-primary/40">
+                Lihat Detail
+              </button>
+            </div>
+          </article>  
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== MODAL DETAIL PROYEK (CARD POPUP) ========== -->
+  <div id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/75 p-4 backdrop-blur-sm transition-opacity duration-300">
+    
+    <!-- Kartu Detail -->
+    <div id="modal-card"
+      class="relative max-h-[90vh] w-full max-w-2xl scale-95 overflow-y-auto rounded-2xl bg-white opacity-0 shadow-2xl ring-1 ring-slate-200 transition-all duration-300">
+      
+      <!-- Tombol Close (X) di pojok kanan atas -->
+      <button id="modal-close-x" type="button" aria-label="Tutup detail proyek"
+        class="absolute right-4 top-4 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-ink/70 text-white backdrop-blur-md transition hover:bg-ink focus:outline-none focus:ring-2 focus:ring-white">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+
+      <!-- Header Gambar Modal -->
+      <div class="relative aspect-video w-full overflow-hidden bg-gradient-to-br from-ink via-[#0e2f3a] to-primary-dark">
+        <div id="modal-fallback" class="absolute inset-0 flex items-center justify-center text-xl font-bold text-white/80"></div>
+        <img id="modal-img" src="" alt="" class="relative h-full w-full object-cover">
+      </div>
+
+      <!-- Isi Detail Proyek -->
+      <div class="p-6 md:p-8">
+        <!-- Badge Teknologi -->
+        <div id="modal-tags" class="mb-3 flex flex-wrap gap-2"></div>
+
+        <!-- Judul -->
+        <h3 id="modal-title" class="text-2xl font-bold text-ink md:text-3xl"></h3>
+
+        <!-- Deskripsi Lengkap -->
+        <p id="modal-desc" class="mt-3 leading-relaxed text-slate-600"></p>
+
+        <!-- Daftar Fitur Utama -->
+        <div class="mt-5">
+          <h4 class="text-sm font-bold uppercase tracking-wider text-ink">Fitur & Poin Utama:</h4>
+          <ul id="modal-features" class="mt-2.5 space-y-2 text-sm text-slate-600"></ul>
+        </div>
+
+        <!-- Tombol Aksi (GitHub & Tutup) -->
+        <div class="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-5">
+          <a id="modal-github" href="#" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-2.5 rounded-full bg-ink px-6 py-3 text-sm font-semibold text-white shadow-md transition duration-300 hover:bg-primary-dark focus:outline-none focus:ring-4 focus:ring-primary/40 active:scale-95">
+            <!-- Ikon GitHub -->
+            <svg class="h-5 w-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+            </svg>
+            Lihat di GitHub
+          </a>
+
+          <button id="modal-close-btn" type="button"
+            class="rounded-full border border-slate-300 px-5 py-2.5 text-sm font-semibold text-slate-600 transition duration-300 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-slate-300">
+            Tutup
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== FOOTER ========== -->
+  <footer id="kontak" class="scroll-mt-16 bg-gradient-to-br from-ink via-[#0e2f3a] to-primary-dark text-slate-300">
+    <div class="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-5 py-14 md:grid-cols-3">
+      <div>
+        <h3 class="mb-4 text-lg font-bold text-white">Contact</h3>
+        <ul class="space-y-2">
+          <li>2500016056@webmail.uad.ac.id</li>
+          <li>+62 823-9843-0643</li>
+          <li>Yogyakarta, Indonesia</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="mb-4 text-lg font-bold text-white">Navigation</h3>
+        <ul class="space-y-2">
+          <li><a class="social" href="#home">Home</a></li>
+          <li><a class="social" href="#tentang">About</a></li>
+          <li><a class="social" href="https://wa.me/6282398430643?s=p">Contacts</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="mb-4 text-lg font-bold text-white">Social Media</h3>
+        <ul class="space-y-2">
+          <li><a class="social" href="https://github.com/2500016056-web" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a class="social" href="https://linkedin.com/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a class="social" href="https://instagram.com/raflimukhsinn" target="_blank" rel="noopener">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="border-t border-white/10 py-5 text-center text-sm text-slate-400">&copy; 2026 M. Rafli Mukhsin.</p>
+  </footer>
+
+  <script>
+    // 1. Hamburger menu: buka/tutup, dan tutup otomatis saat link diklik
+    const btn = document.getElementById('menu-btn');
+    const menu = document.getElementById('mobile-menu');
+    const setMenu = (open) => {
+      menu.classList.toggle('hidden', !open);
+      document.getElementById('icon-open').classList.toggle('hidden', open);
+      document.getElementById('icon-close').classList.toggle('hidden', !open);
+      btn.setAttribute('aria-expanded', open);
+    };
+    btn.addEventListener('click', () => setMenu(menu.classList.contains('hidden')));
+    menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+
+    // 2. Data Detail Proyek (Silakan edit link github, deskripsi, & gambar sesuai proyekmu)
+    const projectsData = {
+      proyek1: {
+        title: 'Task Tracker Laravel',
+        image: 'task.png',
+        fallback: 'Proyek 1 - Task Tracker',
+        tags: ['Laravel', 'Blade', 'MySQL', 'Bootstrap'],
+        description: 'Aplikasi web manajemen tugas harian yang dibangun menggunakan arsitektur MVC Laravel. Dirancang untuk membantu pengguna mencatat, mengelompokkan, dan memantau progres pekerjaan secara terstruktur dengan antarmuka yang bersih.',
+        features: [
+          'Operasi CRUD lengkap (Tambah, Edit, Hapus, dan Detail tugas)',
+          'Status penyelesaian tugas interaktif (Selesai / Belum Selesai)',
+          'Validasi form sisi server dan pesan notifikasi (flash message)',
+          'Tampilan responsif untuk desktop maupun perangkat mobile'
+        ],
+        github: 'https://github.com/2500016056-web/first-project.git' 
+      },
+      proyek2: {
+        title: 'Tailwind Utility Showcase',
+        image: 'tailwind.png',
+        fallback: 'Proyek 2 - Tailwind Showcase',
+        tags: ['HTML5', 'Tailwind CSS', 'Responsive UI'],
+        description: 'Eksplorasi dan dokumentasi visual penggunaan utility-first CSS menggunakan Tailwind CSS. Halaman ini menampilkan berbagai komponen antarmuka modern mulai dari sistem grid, tipografi, palet warna kustom, hingga efek transisi.',
+        features: [
+          'Implementasi sistem layout Flexbox dan CSS Grid responsif',
+          'Kustomisasi tema warna dan font melalui konfigurasi Tailwind',
+          'State variants interaktif (hover, focus, active, dan group-hover)',
+          'Optimasi aksesibilitas dengan dukungan prefers-reduced-motion'
+        ],
+        github: 'https://github.com/2500016056-web/tailwind-utility-class-vanillla.git' 
+      },
+     proyek3: {
+        title: 'HRIS Recruitment & Concurrency Control',
+        image: 'hris.png',
+        fallback: 'Proyek 3 - HRIS Concurrency Control',
+        tags: ['Laravel', 'MySQL', 'Concurrency Control', 'Tailwind CSS'],
+        description: 'Sistem manajemen rekrutmen  yang dikembangkan oleh tim BoundTech untuk menangani proses lamaran kerja sekaligus menguji integritas transaksi database saat terjadi akses bersamaan (race condition) dari banyak perangkat.',
+        features: [
+          'Simulasi perebutan kuota lowongan secara serentak dari beberapa perangkat (perbandingan dengan dan tanpa penguncian/locking)',
+          'Dua mode antarmuka terpisah: Tampilan Pelamar untuk pengajuan lamaran dan Tampilan Monitor untuk pemantauan langsung',
+          'Pelacakan metrik konsistensi data secara real-time (Pelamar Masuk, Kuota Berkurang, dan deteksi Selisih anomali)',
+          'Perancangan skema relasional HRIS, migrasi database, serta pengelolaan hak akses multi-user di Laravel & MySQL'
+        ],
+        github: 'https://github.com/2500016056-web/SBD_A_BoundTech_HRIS.git' // Ganti dengan link spesifik repo rekrutmen_hris jika sudah di-push
+      }
+    };
+
+    // 3. Logika Buka & Tutup Modal Detail Proyek
+    const modal = document.getElementById('project-modal');
+    const modalCard = document.getElementById('modal-card');
+    const modalImg = document.getElementById('modal-img');
+    const modalFallback = document.getElementById('modal-fallback');
+    const modalTags = document.getElementById('modal-tags');
+    const modalTitle = document.getElementById('modal-title');
+    const modalDesc = document.getElementById('modal-desc');
+    const modalFeatures = document.getElementById('modal-features');
+    const modalGithub = document.getElementById('modal-github');
+
+    const openModal = (projectId) => {
+      const data = projectsData[projectId];
+      if (!data) return;
+
+      // Isi data ke dalam elemen modal
+      modalTitle.textContent = data.title;
+      modalDesc.textContent = data.description;
+      modalFallback.textContent = data.fallback;
+      modalGithub.href = data.github;
+
+      // Reset dan muat gambar
+      modalImg.style.display = 'block';
+      modalImg.src = data.image;
+      modalImg.alt = data.title;
+      modalImg.onerror = () => { modalImg.style.display = 'none'; };
+
+      // Render badge teknologi
+      modalTags.innerHTML = data.tags
+        .map(tag => `<span class="rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary-dark">${tag}</span>`)
+        .join('');
+
+      // Render daftar fitur
+      modalFeatures.innerHTML = data.features
+        .map(item => `
+          <li class="flex items-start gap-2">
+            <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"></span>
+            <span>${item}</span>
+          </li>
+        `)
+        .join('');
+
+      // Tampilkan modal dengan animasi halus
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.classList.add('overflow-hidden');
+
+      requestAnimationFrame(() => {
+        modalCard.classList.remove('scale-95', 'opacity-0');
+        modalCard.classList.add('scale-100', 'opacity-100');
+      });
+    };
+
+    const closeModal = () => {
+      modalCard.classList.remove('scale-100', 'opacity-100');
+      modalCard.classList.add('scale-95', 'opacity-0');
+
+      setTimeout(() => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.classList.remove('overflow-hidden');
+      }, 200);
+    };
+
+    // Event listener untuk semua tombol "Lihat Detail"
+    document.querySelectorAll('.detail-btn').forEach((button) => {
+      button.addEventListener('click', () => {
+        const projectId = button.getAttribute('data-project');
+        openModal(projectId);
+      });
+    });
+
+    // Tutup modal lewat tombol X, tombol Tutup, klik area gelap di luar card, atau tombol ESC
+    document.getElementById('modal-close-x').addEventListener('click', closeModal);
+    document.getElementById('modal-close-btn').addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+        closeModal();
+      }
+    });
+  </script>
+</body>
+</html>
